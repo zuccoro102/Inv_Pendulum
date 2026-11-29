@@ -259,6 +259,57 @@
                             <p style="margin-top: 15px;"><a href="#TOP">TOPへもどる</a></p>
                         </div>
                     </div>
+                    <h2>目標とする重さ</h2>
+                    <div class="row">
+                        <div class="col-sm-8">
+                            <ul>
+                                <li>まず、うまく倒立させるための、模型の重さ、高さ、モータのトルクに関する最低条件(静的な条件)を考えてみる。</li>
+                                <li>右図のような簡単なモデルを考える。車軸は本体の端にあるとする。</li>
+                                <li>本体の重さ：<math><mi>M</mi></math> [kg]、本体端から本体重心までの距離： <math><msub><mi>L</mi><mi>c</mi></msub></math> [m]とすると、本体が垂直面から角度<math><mi>θ</mi></math>傾いた時の本体にかかる回転トルク(<math><mi>g</mi></math>は重力加速度)：</li>
+                                <math display="block" mathsize="1.1em" style="margin: 10px 0;">
+                                    <msub><mi>T</mi><mi>g</mi></msub><mo> = </mo><msub><mi>M</mi><mi>g</mi></msub><msub><mi>L</mi><mi>c</mi></msub><mo>sin</mo><mi>θ</mi><mo> [Nm]</mo>
+                                </math>
+                                <li>一方、モータの回転トルク：<math><mi>T</mi></math> [kg <math><msup><mo>m</mo><mo>2</mo></msup></math><math><msup><mo>s</mo><mo>-2</mo></msup></math>] [= Nm]、ギア比：<math><mi>G</mi></math>、モータの数：<math><mi>n</mi></math>とすると，モータの力で本体を回転させるトルク：</li>
+                                <math display="block" mathsize="1.1em" style="margin: 10px 0;">
+                                    <msub><mi>T</mi><mi>m</mi></msub><mo> = </mo><mi>n</mi><mi>T</mi><mi>G</mi><mo> [Nm]</mo>
+                                </math>
+                                <li>したがって、倒れないためには、<math><msub><mi>T</mi><mi>b</mi></msub><mo>&LT</mo><msub><mi>T</mi><mi>m</mi></msub></math>となる必要があるので、最低限、
+                                <math display="block" mathsize="1.1em" style="margin: 10px 0;">
+                                    <msub><mi>T</mi><mi>g</mi></msub><mo> = </mo><msub><mi>M</mi><mi>g</mi></msub><msub><mi>L</mi><mi>c</mi></msub><mo>sin</mo><mi>θ</mi><mo>&LT</mo><mi>n</mi><mi>T</mi><mi>G</mi>
+                                </math>
+                                でなければならない。</li>
+                            </ul>
+                        </div>
+                        <div style="margin: 50px 0;" class="col-sm-4 align-center">
+                            <img src="imgs/Torque_1.png" alt="Torque_1" width="90%">
+                        </div>
+                    </div>
+                    <ul>
+                        <li>この式<math><msub><mi>T</mi><mi>g</mi></msub><mo> = </mo><msub><mi>M</mi><mi>g</mi></msub><msub><mi>L</mi><mi>c</mi></msub><mo>sin</mo><mi>θ</mi><mo>&LT</mo><mi>n</mi><mi>T</mi><mi>G</mi></math>から、本体が高い(重心位置が高い)場合には、
+                        <ul>
+                            <li>重さを軽くしなければならない</li>
+                            <li>モータのトルクを上げる、あるいはギア比を上げなければならない</li>
+                        </ul>
+                        ということがわかる。</li>
+                        <li>ただし、この「静的モデル」はその角度で静止している時の話であり、現実は「倒れる速度(角加速度)」が生じる．実際に模型が傾き始めたとき、倒れるのを止める(回転を逆向きにする)には、単に重力と釣り合うだけのトルクでは足りず，「倒れる勢い(慣性)」を打ち消すための余分なトルクがさらに必要になる．すなわち，慣性モーメントを取り入れた「動的モデル」を考える必要がある．その際には車輪の直線運動(それによって生じる慣性力)も考慮しなければならない．</li>
+                        <li>静的モデルの式に実際的な数値を入れて、評価してみる。
+                        <ul>
+                            <li><math><msub><mi>L</mi><mi>c</mi></msub></math>：本体が高さ<math><mi>L</mi></math>の直方体(板)として、<math><msub><mi>L</mi><mi>c</mi></msub><mo> = </mo> <mi>L</mi><mo>/2</mo></math>、<math><mi>L</mi><mo> = 15 cm</mo></math>だとすると、<math><msub><mi>L</mi><mi>c</mi></msub><mo> = 7.5 cm</mo></math>。</li>
+                            <li><math><mi>θ</mi></math>：ここでは10°とする。</li>
+                            <li><a href="https://www.mabuchi-motor.co.jp/motorize/branch/motor/pdf/fa_130ra.pdf">モータのカタログ</a>より、0.74 mNm (at maximum efficiency) @ 3 Vとする。</li>
+                            <li><math><mi>n</mi></math>：2個とする。</li>
+                            <li><math><mi>G</mi></math>：114。</li>
+                        </ul>
+                        この時、<math><mi>M</mi><mo>&LT</mo></math>1.3 kgとなる。</li>
+                        <li>しかし、実際には、前述のように慣性力を含めた動的な考察や、ギアの摩擦ロスなどが加わるため、この数分の一になると考えられる．</li>
+                        <li>ここでは、まずは約1/5の<math><mi>M</mi><mo>&LT</mo></math> 300 gを目標とし、<math><msub><mi>L</mi><mi>c</mi></msub></math>をできるだけ小さくする、すなわち、高さを抑え、また重心を下に置く努力をする。</li>
+                    </ul>
+                </section>
+            </div>
+            <hr>
+            <!-- 次のセクションへ -->
+            <div>
+                <section class="parag3">
                     <h2>モータ、ギアボックスの取付け</h2>
                     <div style="margin: 0 10px;" class="row">
                         <div class="col-sm-4 align-center">
@@ -283,7 +334,7 @@
             </div>
             <hr>
             <!-- 次のセクションへ -->
-            <div>
+             <div>
                 <section class="parag3">
                     <h2>Arduino、MPU6500の取付け</h2>
                     <div style="margin: 0 10px;" class="row">
